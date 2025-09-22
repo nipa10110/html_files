@@ -1,0 +1,690 @@
+<!-- Chosen Palette: Energetic & Playful -->
+<!-- Application Structure Plan: The infographic is a single, scrollable page divided into thematic sections. This structure was chosen to provide a narrative flow, starting with the core concepts of project management, moving to specific methodologies (Waterfall, Agile, Hybrid), and then providing concrete, visual examples of how to implement these using Google Workspace tools. This linear, a-la-carte-style layout is highly effective for educational content, as users can read from top to bottom or jump to the section they need, providing both a comprehensive overview and quick reference. Key interactions include the visual flowcharts and the dynamic charts that update based on data. -->
+<!-- Visualization & Content Choices: 
+1. Project Management Core Concepts -> Goal: Organize & Inform -> Viz/Presentation: Flowchart/Diagram & Big Numbers -> Interaction: N/A -> Justification: Breaks down complex concepts into digestible, sequential steps and highlights key metrics. Implemented with structured HTML/CSS with Tailwind. NO SVG/Mermaid.
+2. Methodologies (Waterfall, Agile, Hybrid) -> Goal: Compare & Inform -> Viz/Presentation: Side-by-Side Cards & Diagrams -> Interaction: N/A -> Justification: Clearly contrasts the philosophies, pros, and cons of each method. Implemented with structured HTML/CSS with Tailwind. NO SVG/Mermaid.
+3. WBS & Task Status Chart -> Goal: Organize & Inform -> Viz/Presentation: Bar Chart & Gantt-like List -> Interaction: N/A -> Justification: Visualizes a WBS and shows task completion, making progress tangible. Chart.js is used to display the bar chart with an accompanying table. NO SVG/Mermaid.
+4. Product Backlog & Velocity Chart -> Goal: Organize & Change -> Viz/Presentation: List/Table & Line Chart -> Interaction: N/A -> Justification: A list shows the backlog and prioritization, while the line chart (velocity chart) shows how the team is progressing through the work over time, which is key to Agile. Implemented with Chart.js and a simple HTML table. NO SVG/Mermaid.
+5. Bottleneck Visualization -> Goal: Identify Bottlenecks & Predict -> Viz/Presentation: Burnup Chart, Resource Histogram -> Interaction: N/A -> Justification: Visualizes remaining work and resource allocation to identify delays and overloaded team members, which is critical for the user's specific project types. Implemented with Chart.js. NO SVG/Mermaid.
+6. Google Workspace Toolkit Flowchart -> Goal: Organize -> Viz/Presentation: Flowchart -> Interaction: N/A -> Justification: Demonstrates a process flow of how different Google tools can be used in a cohesive workflow. Implemented with structured HTML/CSS with Tailwind. NO SVG/Mermaid.
+7. Overall Design: Goal: Inform & Engage -> Viz/Presentation: Thematic Color Palette, Typography, and Whitespace -> Interaction: N/A -> Justification: A vibrant and modern design makes the content engaging and easy to read. Uses the "Energetic & Playful" color palette consistently. NO SVG/Mermaid. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Workspaceを活用したプロジェクト管理インフォグラフィック</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F8F9FA;
+            color: #343A40;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            height: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1rem;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F8F9FA] leading-relaxed">
+
+    <header class="bg-[#F3722C] text-white py-12 px-6 shadow-lg">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-2 tracking-wide">Google Workspaceで始めるプロジェクト管理</h1>
+            <p class="text-lg md:text-xl opacity-90">医薬品工場新ライン立ち上げプロジェクトを例に</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+
+        <section id="intro" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-4 text-[#F94144]">プロジェクト管理の基本：何を管理するのか？</h2>
+            <p class="max-w-4xl mx-auto text-center text-gray-700 mb-10">
+                プロジェクト管理とは、目標を達成するために「いつまでに」「何を」「誰が」「どうやって」行うかを計画し、実行・管理することです。成功に不可欠な6つの要素を見てみましょう。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4 text-[#577590]">📅</div>
+                    <h3 class="text-xl font-bold mb-2 text-[#577590]">スケジュール</h3>
+                    <p class="text-gray-600 text-sm">いつまでに、何を完了させるか。期限と進捗を管理します。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4 text-[#F8961E]">🗺️</div>
+                    <h3 class="text-xl font-bold mb-2 text-[#F8961E]">スコープ</h3>
+                    <p class="text-gray-600 text-sm">プロジェクトの作業範囲。何を含み、何を含まないかを明確にします。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4 text-[#F94144]">💰</div>
+                    <h3 class="text-xl font-bold mb-2 text-[#F94144]">コスト</h3>
+                    <p class="text-gray-600 text-sm">必要な費用や予算。コストを追跡し、予算内に収めます。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4 text-[#43AA8B]">🤝</div>
+                    <h3 class="text-xl font-bold mb-2 text-[#43AA8B]">リソース</h3>
+                    <p class="text-gray-600 text-sm">人員や機材。適切なリソースを確保し、最適に配分します。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4 text-[#577590]">⚠️</div>
+                    <h3 class="text-xl font-bold mb-2 text-[#577590]">リスク</h3>
+                    <p class="text-gray-600 text-sm">潜在的な問題点。事前に特定し、対策を立てます。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4 text-[#F3722C]">✨</div>
+                    <h3 class="text-xl font-bold mb-2 text-[#F3722C]">品質</h3>
+                    <p class="text-gray-600 text-sm">成果物の基準。求められる品質を確保します。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="methods" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-4 text-[#F94144]">管理アプローチの選択：計画型・適応型・ハイブリッド型</h2>
+            <p class="max-w-4xl mx-auto text-center text-gray-700 mb-10">
+                医薬品工場の新ライン立ち上げのようなプロジェクトでは、厳密な計画と柔軟な対応のバランスが重要です。主要な3つのアプローチを比較し、最適な手法を見つけましょう。
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#577590]">
+                    <h3 class="text-2xl font-bold text-[#577590] mb-4">ウォーターフォール型（計画主導）</h3>
+                    <p class="mb-4 text-gray-600">最初に全ての計画を詳細に立て、工程を順番に進めていく手法。要件が明確なライン設計や設備調達に適しています。</p>
+                    <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                         <div class="font-bold text-lg text-center mb-2">典型的な手法: WBS (作業分解構成図)</div>
+                         <div class="text-center p-4 bg-blue-100 rounded-lg shadow w-full mb-2">
+                             <div class="font-bold">目的</div>
+                             <div class="text-sm">プロジェクトの全作業を洗い出し、スコープを確定させる</div>
+                         </div>
+                         <div class="flex items-center justify-center my-2">
+                            <div class="text-2xl">⬇️</div>
+                         </div>
+                         <div class="text-center p-4 bg-blue-100 rounded-lg shadow w-full">
+                             <div class="font-bold">利点</div>
+                             <div class="text-sm">全体像を把握しやすく、進捗管理が容易</div>
+                         </div>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h4 class="font-bold text-red-700 mb-2">⚠️ 維持管理上の懸念点</h4>
+                        <ul class="list-disc list-inside text-red-800 space-y-1 text-sm">
+                            <li>初期計画の精度に大きく依存する</li>
+                            <li>途中の仕様変更に対応しにくい（手戻りのコストが大きい）</li>
+                            <li>要件が未確定な探索的プロジェクトには不向き</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#43AA8B]">
+                    <h3 class="text-2xl font-bold text-[#43AA8B] mb-4">アジャイル型（価値主導）</h3>
+                    <p class="mb-4 text-gray-600">短いサイクル（イテレーション）で計画と実行を繰り返し、変化に柔軟に対応しながら価値を最大化する手法。ライン運用マニュアルの改善や従業員訓練の最適化などに適しています。</p>
+                    <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                        <div class="font-bold text-lg text-center mb-2">典型的な手法: バックログ & かんばん</div>
+                        <div class="text-center p-4 bg-green-100 rounded-lg shadow w-full mb-2">
+                             <div class="font-bold">目的</div>
+                             <div class="text-sm">価値の高いものから優先的に開発し、継続的に成果を届ける</div>
+                        </div>
+                        <div class="flex items-center justify-center my-2">
+                            <div class="text-2xl">⬇️</div>
+                         </div>
+                        <div class="text-center p-4 bg-green-100 rounded-lg shadow w-full">
+                             <div class="font-bold">利点</div>
+                             <div class="text-sm">仕様変更に強く、顧客満足度を高めやすい</div>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h4 class="font-bold text-red-700 mb-2">⚠️ 維持管理上の懸念点</h4>
+                        <ul class="list-disc list-inside text-red-800 space-y-1 text-sm">
+                            <li>全体のスケジュールや最終的なコストが見えにくいことがある</li>
+                            <li>頻繁なコミュニケーションが必須で、チームの自律性が求められる</li>
+                            <li>スコープが発散しやすく、管理が煩雑になるリスクがある</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold text-center mb-8 text-[#90BE6D]">ハイブリッド型：計画と適応の「良いとこ取り」アプローチ</h3>
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                    <p class="text-center text-gray-700 mb-6 max-w-3xl mx-auto">
+                        プロジェクト全体の目標（例：新ラインのGMP適合性）は固定的ですが、細部の調整（例：操作手順の最適化）は柔軟に進めたい場合に有効です。全体の計画はウォーターフォールで立て、実行フェーズはアジャイルで進めます。
+                    </p>
+                    
+                    <h4 class="text-xl font-bold text-center mb-4 text-[#F8961E]">ハイブリッドモデルの全体像</h4>
+                    <div class="flex flex-wrap items-center justify-center p-4 bg-gray-50 rounded-lg mb-8 text-sm md:text-base">
+                        <div class="text-center p-3 m-1 bg-blue-100 rounded shadow">要件定義</div>
+                        <div class="text-2xl text-gray-400 mx-2 font-light">➡️</div>
+                        <div class="text-center p-3 m-1 bg-blue-100 rounded shadow">設備設計</div>
+                        <div class="text-2xl text-gray-400 mx-2 font-light">➡️</div>
+                        
+                        <div class="text-center p-4 m-1 border-2 border-dashed border-[#43AA8B] rounded-lg">
+                            <div class="font-bold text-[#43AA8B] mb-2">ライン立ち上げ・運用準備 (アジャイル)</div>
+                            <div class="flex items-center justify-center text-sm">
+                                <div class="p-2 bg-green-100 rounded">計画</div>
+                                <div class="text-lg mx-1">🔄</div>
+                                <div class="p-2 bg-green-100 rounded">実装</div>
+                                <div class="text-lg mx-1">🔄</div>
+                                <div class="p-2 bg-green-100 rounded">レビュー</div>
+                            </div>
+                        </div>
+            
+                        <div class="text-2xl text-gray-400 mx-2 font-light">➡️</div>
+                        <div class="text-center p-3 m-1 bg-blue-100 rounded shadow">最終検証</div>
+                        <div class="text-2xl text-gray-400 mx-2 font-light">➡️</div>
+                        <div class="text-center p-3 m-1 bg-blue-100 rounded shadow">本稼働</div>
+                    </div>
+            
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                             <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-4 h-full">
+                                <h4 class="font-bold text-indigo-700 mb-2">💡 どのような時に有効か？</h4>
+                                <p class="text-indigo-800 text-sm">
+                                    プロジェクト全体の目標や予算、主要な機能は明確に決まっているが、詳細な仕様や画面デザインは顧客のフィードバックを取り入れながら柔軟に進めたい場合に最適です。
+                                </p>
+                                <ul class="list-disc list-inside text-indigo-800 space-y-1 text-sm mt-2">
+                                    <li>例：建築プロジェクト（設計図は固定的、内装は柔軟に）</li>
+                                    <li>例：大規模システム導入（要件は固定的、UIは改善を繰り返す）</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                             <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                                <h4 class="font-bold text-yellow-700 mb-2">🛠️ Google Workspaceでの実践</h4>
+                                <p class="text-yellow-800 text-sm">
+                                    <strong class="font-semibold">ドキュメント</strong>でプロジェクト憲章や基本設計書を作成(計画)。開発フェーズでは<strong class="font-semibold">スプレッドシート</strong>でバックログを管理し、<strong class="font-semibold">Chat</strong>スペースで日々の進捗を共有(適応)。
+                                </p>
+                            </div>
+                             <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                <h4 class="font-bold text-red-700 mb-2">⚠️ 懸念点</h4>
+                                <ul class="list-disc list-inside text-red-800 space-y-1 text-sm">
+                                    <li>二つの手法の境界線が曖昧になりやすい</li>
+                                    <li>チーム全員が両方のアプローチを理解する必要がある</li>
+                                    <li>管理が複雑になる可能性がある</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="backlog" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#F8961E]">医薬品工場新ライン：タスクと進捗の可視化</h2>
+            <p class="max-w-4xl mx-auto text-center text-gray-700 mb-10">
+                新製品の工場導入プロジェクトを例に、具体的なタスクの進捗と、アジャイルで重要な「価値」の進捗を可視化します。これにより、チームは常に最も重要な作業に集中できます。
+            </p>
+
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8 overflow-x-auto">
+                <h3 class="text-xl font-bold mb-4 text-[#F8961E]">Googleスプレッドシートでのバックログ例</h3>
+                <table class="w-full table-auto">
+                    <thead>
+                        <tr class="bg-gray-100 text-left">
+                            <th class="p-2 border-b-2 border-gray-200">優先度</th>
+                            <th class="p-2 border-b-2 border-gray-200">ユーザーストーリー</th>
+                            <th class="p-2 border-b-2 border-gray-200">価値</th>
+                            <th class="p-2 border-b-2 border-gray-200">工数 (Pt)</th>
+                            <th class="p-2 border-b-2 border-gray-200">状態</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-2 border-b border-gray-200 font-bold text-red-600">1</td>
+                            <td class="p-2 border-b border-gray-200">エンドユーザーが、安定供給された製品を手にしたい</td>
+                            <td class="p-2 border-b border-gray-200">高い</td>
+                            <td class="p-2 border-b border-gray-200">20</td>
+                            <td class="p-2 border-b border-gray-200 text-green-600 font-semibold">完了</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-2 border-b border-gray-200 font-bold text-orange-600">2</td>
+                            <td class="p-2 border-b border-gray-200">品質保証担当が、GMP要件に適合していることを確認したい</td>
+                            <td class="p-2 border-b border-gray-200">高い</td>
+                            <td class="p-2 border-b border-gray-200">15</td>
+                            <td class="p-2 border-b border-gray-200 text-yellow-600 font-semibold">進行中</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-2 border-b border-gray-200 font-bold text-yellow-600">3</td>
+                            <td class="p-2 border-b border-gray-200">生産担当が、効率的かつ安全に製品を製造したい</td>
+                            <td class="p-2 border-b border-gray-200">中</td>
+                            <td class="p-2 border-b border-gray-200">10</td>
+                            <td class="p-2 border-b border-gray-200">未着手</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-2 border-b border-gray-200 font-bold text-gray-500">4</td>
+                            <td class="p-2 border-b border-gray-200">経営陣が、新製品の収益性を迅速に把握したい</td>
+                            <td class="p-2 border-b border-gray-200">低い</td>
+                            <td class="p-2 border-b border-gray-200">5</td>
+                            <td class="p-2 border-b border-gray-200">未着手</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-[#F8961E]">チームの「ベロシティ」を可視化</h3>
+                    <p class="text-gray-700 mb-4">
+                        ベロシティは、チームが一定期間（スプリント）に完了できるタスクの工数（ポイント）の平均値です。このグラフを追跡することで、今後の計画をより正確に立てることができます。
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="velocityChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-[#F8961E]">バックログの進捗状況</h3>
+                    <p class="text-gray-700 mb-4">
+                        バックログ全体における各タスクの状態（完了、進行中、未着手）を可視化することで、プロジェクトの健全性を一目で確認できます。
+                    </p>
+                    <div class="chart-container flex items-center justify-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bottlenecks" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#90BE6D]">タスクの偏り・ボトルネックの可視化</h2>
+            <p class="max-w-4xl mx-auto text-center text-gray-700 mb-10">
+                新ライン立ち上げのようなプロジェクトでは、特定の工程やリソースに負荷が集中しがちです。ボトルネックを早期に発見し、解消するための手法を可視化します。
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-[#F3722C]">バーンアップチャート：進捗の健全性を確認</h3>
+                    <p class="text-gray-700 mb-4">
+                        プロジェクト全体の進捗を追跡します。実測値の線が計画線に比べて遅れている場合、全体の進捗が計画に対して遅延しています。
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="burnupChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-[#577590]">リソースヒストグラム：負荷の偏りを特定</h3>
+                    <p class="text-gray-700 mb-4">
+                        各担当者（例：ライン設置担当、品質管理担当）がどの期間にどれだけの工数を割り当てられているかを示します。キャパシティを超えている箇所がボトルネックです。
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="resourceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="external-tools" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#F94144]">高度な可視化のための外部ツール</h2>
+            <p class="max-w-4xl mx-auto text-center text-gray-700 mb-10">
+                Google Workspaceでの可視化は非常に有用ですが、より専門的で複雑なプロジェクトにおいては、外部ツールの導入を検討することで、見える化をさらに強力にできます。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2">統合データ可視化ツール</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        <strong class="font-semibold">Looker Studio, Tableau, Power BI</strong>など
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        複数のスプレッドシートからデータを自動で集計し、常に最新の情報を反映したダッシュボードを自動生成できます。これにより、手動での更新作業をなくし、経営層や関係者へのリアルタイムな状況報告が可能になります。
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="text-xl font-bold mb-2">高度なプロジェクト管理ソフト</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        <strong class="font-semibold">Asana, Trello, Jira</strong>など
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        タスク間の依存関係やリソースの過不足を自動で可視化し、プロジェクトのボトルネックを特定します。特にクリティカルパス分析やリソースの自動平準化機能は、Google Workspaceにはない専門的な機能です。
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">✅</div>
+                    <h3 class="text-xl font-bold mb-2">専用の品質・変更管理システム</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        <strong class="font-semibold">専用QMS</strong>など
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        医薬品工場特有の厳格な規制要件に対応するため、文書管理、承認プロセス、変更履歴の追跡などをシステム化します。これにより、監査対応が容易になり、品質管理の信頼性が向上します。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="study" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#90BE6D]">プロジェクト管理の学習方法と資格</h2>
+            <p class="max-w-4xl mx-auto text-center text-gray-700 mb-10">
+                プロジェクト管理の知識を体系的に学ぶことで、実践に役立つスキルを身につけ、キャリアアップにもつなげることができます。
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-[#F8961E]">学習方法</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong class="font-semibold">独学</strong>: 入門書やオンライン講座で全体像を把握。</li>
+                        <li><strong class="font-semibold">実務経験</strong>: 実際のプロジェクトに参加して生きた知識を習得。</li>
+                        <li><strong class="font-semibold">資格取得</strong>: 体系的な知識を効率よく学び、スキルを証明する。</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 lg:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4 text-[#F8961E]">代表的な資格と日本での取得方法</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                             <h4 class="font-bold text-lg text-[#F94144]">PMP®</h4>
+                             <p class="text-sm text-gray-600 mb-2">
+                                 プロジェクト管理の国際的な専門資格。
+                             </p>
+                             <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                                 <li><strong class="font-semibold">受験方法</strong>: 日本国内のテストセンターで受験可。日本語対応。</li>
+                                 <li><strong class="font-semibold">学習方法</strong>: PMI認定教育プロバイダーの研修受講が一般的。</li>
+                                 <li><strong class="font-semibold">受験資格</strong>: 実務経験（大卒3年、高卒5年）と35時間の公式学習が必須。</li>
+                             </ul>
+                        </div>
+                        <div>
+                             <h4 class="font-bold text-lg text-[#F94144]">PMI-ACP®</h4>
+                             <p class="text-sm text-gray-600 mb-2">
+                                 アジャイル手法に特化した専門資格。
+                             </p>
+                             <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                                 <li><strong class="font-semibold">受験方法</strong>: PMP®と同様、日本国内のテストセンターで受験可。</li>
+                                 <li><strong class="font-semibold">学習方法</strong>: 公式研修または独学（オンライン教材）。</li>
+                                 <li><strong class="font-semibold">受験資格</strong>: プロジェクト経験と21時間のアジャイル学習が必須。</li>
+                             </ul>
+                        </div>
+                        <div>
+                             <h4 class="font-bold text-lg text-[#F94144]">PRINCE2®</h4>
+                             <p class="text-sm text-gray-600 mb-2">
+                                 プロセス中心の厳格な管理手法。
+                             </p>
+                             <ul class="list-disc list-inside text-xs text-gray-700 space-y-1">
+                                 <li><strong class="font-semibold">受験方法</strong>: 日本国内のテストセンターで受験可。日本語対応。</li>
+                                 <li><strong class="font-semibold">学習方法</strong>: 認定トレーニング機関の研修が必須。</li>
+                                 <li><strong class="font-semibold">受験資格</strong>: Foundationは不要。PractitionerはFoundation合格が前提。</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="toolkit" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#F94144]">Google Workspace ツールキット</h2>
+             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">📝</div>
+                    <h3 class="text-xl font-bold mb-2">Google ドキュメント</h3>
+                    <p class="text-sm text-gray-600">プロジェクト憲章や要件定義書、議事録など、重要な文書を一元管理します。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">Google スプレッドシート</h3>
+                    <p class="text-sm text-gray-600">タスク管理、予算トラッキング、進捗グラフ作成など、柔軟なデータ管理と可視化に活用します。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">🗓️</div>
+                    <h3 class="text-xl font-bold mb-2">Google カレンダー</h3>
+                    <p class="text-sm text-gray-600">マイルストーンやタスクの期日をチーム全体で共有し、計画通りに進めます。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">💬</div>
+                    <h3 class="text-xl font-bold mb-2">Google Chat / Spaces</h3>
+                    <p class="text-sm text-gray-600">リアルタイムな情報共有、日々の進捗報告、課題解決のための議論を行います。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-4xl mb-4">📁</div>
+                    <h3 class="text-xl font-bold mb-2">Google ドライブ</h3>
+                    <p class="text-sm text-gray-600">全てのプロジェクト関連ファイル（設計図、写真、レポートなど）を安全に共有します。</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-8 text-gray-500 text-sm">
+            <p>&copy; 2023 Google Workspace Project Management Report</p>
+        </footer>
+
+    </main>
+    <script>
+        const ctxVelocity = document.getElementById('velocityChart').getContext('2d');
+        const velocityData = {
+            labels: ['スプリント1', 'スプリント2', 'スプリント3', 'スプリント4', 'スプリント5'],
+            datasets: [{
+                label: '完了ポイント (Pt)',
+                data: [15, 20, 18, 25, 22],
+                backgroundColor: '#90BE6D',
+                borderColor: '#43AA8B',
+                tension: 0.4,
+                fill: false
+            }]
+        };
+        const velocityChart = new Chart(ctxVelocity, {
+            type: 'line',
+            data: velocityData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '完了ポイント (Pt)'
+                        }
+                    }
+                }
+            }
+        });
+
+        const ctxStatus = document.getElementById('statusChart').getContext('2d');
+        const statusData = {
+            labels: ['完了', '進行中', '未着手'],
+            datasets: [{
+                data: [2, 1, 1],
+                backgroundColor: ['#43AA8B', '#F8961E', '#D9D9D9'],
+                borderColor: '#FFFFFF',
+                hoverOffset: 4
+            }]
+        };
+        const statusChart = new Chart(ctxStatus, {
+            type: 'pie',
+            data: statusData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        const ctxBurnup = document.getElementById('burnupChart').getContext('2d');
+        const burnupData = {
+            labels: ['週1', '週2', '週3', '週4', '週5', '週6', '週7', '週8'],
+            datasets: [{
+                label: '計画完了工数',
+                data: [20, 40, 60, 80, 100, 120, 140, 160],
+                borderColor: '#577590',
+                backgroundColor: 'rgba(87, 117, 144, 0.2)',
+                tension: 0.2,
+                fill: false
+            }, {
+                label: '実測完了工数',
+                data: [15, 30, 45, 60, 75, 90, 110, 130],
+                borderColor: '#F3722C',
+                backgroundColor: 'rgba(243, 114, 44, 0.2)',
+                tension: 0.2,
+                fill: false
+            }]
+        };
+        const burnupChart = new Chart(ctxBurnup, {
+            type: 'line',
+            data: burnupData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '完了工数'
+                        }
+                    }
+                }
+            }
+        });
+
+        const ctxResource = document.getElementById('resourceChart').getContext('2d');
+        const resourceData = {
+            labels: [
+                '設備調達・設置',
+                'GMP適合性試験',
+                '従業員訓練・OJT',
+                '運用マニュアル作成',
+                'サプライヤー調整',
+                '品質管理担当'
+            ],
+            datasets: [{
+                label: '山田 太郎',
+                data: [80, 0, 40, 60, 20, 0],
+                backgroundColor: '#F8961E'
+            }, {
+                label: '鈴木 花子',
+                data: [40, 120, 80, 0, 0, 0],
+                backgroundColor: '#43AA8B'
+            }, {
+                label: '品質管理チーム',
+                data: [0, 150, 0, 0, 0, 100],
+                backgroundColor: '#577590'
+            }]
+        };
+
+        function processLabels(labels) {
+            return labels.map(label => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    let currentLine = '';
+                    const newLabel = [];
+                    words.forEach(word => {
+                        if ((currentLine + ' ' + word).trim().length <= 16) {
+                            currentLine += (currentLine === '' ? '' : ' ') + word;
+                        } else {
+                            newLabel.push(currentLine);
+                            currentLine = word;
+                        }
+                    });
+                    newLabel.push(currentLine);
+                    return newLabel;
+                }
+                return label;
+            });
+        }
+        
+        resourceData.labels = processLabels(resourceData.labels);
+
+        const resourceChart = new Chart(ctxResource, {
+            type: 'bar',
+            data: resourceData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        stacked: true,
+                        title: {
+                            display: true,
+                            text: '工数 (%)'
+                        }
+                    },
+                    y: {
+                        stacked: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
